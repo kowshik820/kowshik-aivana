@@ -1,0 +1,21 @@
+services:
+  aivana:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aivana-companion
+    ports:
+      - "${AIVANA_PORT:-3000}:3000"
+    restart: unless-stopped
+    networks:
+      - aivana-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  aivana-network:
+    driver: bridge
